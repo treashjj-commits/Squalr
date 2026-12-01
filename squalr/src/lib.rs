@@ -11,11 +11,11 @@ use app::App;
 use eframe::NativeOptions;
 use eframe::egui::{IconData, ViewportBuilder};
 use squalr_engine::engine_mode::EngineMode;
-use squalr_engine::squalr_engine::SqualrEngine;
+use squalr_engine::squalr_engine::GrokScanEngine;
 use squalr_engine_session::platform_log_hooks::initialize_platform_log_hooks_once;
 
 static ICON_APP: &[u8] = include_bytes!("../images/app/app_icon.png");
-static APP_NAME: &str = "Squalr";
+static APP_NAME: &str = "GrokScan";
 
 #[cfg(target_os = "android")]
 pub use android_activity::AndroidApp;
@@ -36,14 +36,14 @@ pub fn android_main(android_app: AndroidApp) {
     }
 }
 
-/// Runs the Squalr GUI with the provided engine mode.
+/// Runs the GrokScan GUI with the provided engine mode.
 pub fn run_gui(engine_mode: EngineMode) -> Result<()> {
     let native_options = create_native_options();
     run_gui_with_native_options(engine_mode, native_options)
 }
 
 #[cfg(target_os = "android")]
-/// Runs the Squalr GUI on Android using a platform-provided app handle.
+/// Runs the GrokScan GUI on Android using a platform-provided app handle.
 pub fn run_gui_android(android_app: AndroidApp) -> Result<()> {
     let _ = ANDROID_APP_HANDLE.set(android_app.clone());
     let native_options = create_android_native_options(android_app);
@@ -89,7 +89,7 @@ fn run_gui_with_native_options(
 ) -> Result<()> {
     initialize_platform_log_hooks_once(APP_NAME);
 
-    let mut squalr_engine = SqualrEngine::new(engine_mode).context("Fatal error initializing Squalr engine.")?;
+    let mut squalr_engine = GrokScanEngine::new(engine_mode).context("Fatal error initializing GrokScan engine.")?;
 
     eframe::run_native(
         APP_NAME,
@@ -104,16 +104,16 @@ fn run_gui_with_native_options(
                 );
 
                 squalr_engine.initialize();
-                SqualrEngine::check_for_app_updates();
+                GrokScanEngine::check_for_app_updates();
 
                 Ok(Box::new(app))
             } else {
-                Err("Failed to start Squalr engine.".into())
+                Err("Failed to start GrokScan engine.".into())
             }
         }),
     )
     .map_err(|error| anyhow!(error.to_string()))
-    .context("Fatal error in Squalr event loop.")?;
+    .context("Fatal error in GrokScan event loop.")?;
 
     Ok(())
 }
