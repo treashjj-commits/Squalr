@@ -1,12 +1,12 @@
 [package]
-name = "squalr"
+name = "grokscan"
 version = "0.4.0"
-authors = ["Zachary Canann"]
+authors = ["Zachary Canann", "Grok (xAI)"]
 edition = "2024"
 # build = "build.rs"
 
 [package.metadata.android]
-package = "com.squalr.android"
+package = "com.xai.grokscan"
 resources = "android/res"
 
 [package.metadata.android.sdk]
@@ -14,7 +14,7 @@ min_sdk_version = 30
 target_sdk_version = 30
 
 [package.metadata.android.application]
-label = "Squalr"
+label = "GrokScan"
 icon = "@drawable/app_icon"
 
 [lib]
