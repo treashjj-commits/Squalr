@@ -144,3 +144,4 @@ impl SqualrEngine {
         &self.dependency_container
     }
 }
+pub use SqualrEngine as GrokScanEngine;
