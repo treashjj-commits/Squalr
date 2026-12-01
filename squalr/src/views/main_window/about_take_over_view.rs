@@ -13,8 +13,8 @@ pub struct AboutTakeOverViewResponse {
 }
 
 impl AboutTakeOverView {
-    const PRODUCT_NAME: &'static str = "Squalr";
-    const WEBSITE_URL: &'static str = "https://www.squalr.com";
+    const PRODUCT_NAME: &'static str = "GrokScan";
+    const WEBSITE_URL: &'static str = "https://x.ai";
     const CARD_MAX_WIDTH: f32 = 560.0;
     const CARD_MIN_WIDTH: f32 = 360.0;
     const CARD_INNER_MARGIN: f32 = 24.0;
@@ -111,7 +111,7 @@ impl AboutTakeOverView {
                             );
                             user_interface.add_space(4.0);
                             user_interface.label(
-                                RichText::new("Dynamic analysis and reverse-engineering toolkit.")
+                                RichText::new("Memory scanner that understands the universe of process memory.\nCustomized by Grok • xAI")
                                     .font(theme.font_library.font_noto_sans.font_normal.clone())
                                     .color(theme.foreground_preview),
                             );
