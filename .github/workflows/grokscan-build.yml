@@ -1,0 +1,30 @@
+name: GrokScan Windows Build
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+
+      - name: Install Rust
+        uses: dtolnay/rust-toolchain@nightly
+        with:
+          toolchain: nightly-2026-02-07
+
+      - name: Cache Rust
+        uses: Swatinem/rust-cache@v2
+
+      - name: Build GrokScan
+        run: cargo build --release -p grokscan
+
+      - name: Upload EXE
+        uses: actions/upload-artifact@v6
+        with:
+          name: GrokScan-Windows
+          path: target/release/grokscan.exe
+          if-no-files-found: error
